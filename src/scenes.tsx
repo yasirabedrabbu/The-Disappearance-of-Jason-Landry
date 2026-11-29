@@ -99,7 +99,6 @@ export const Intro: React.FC = () => {
         Based on publicly available reports. This film does not imply guilt or assign blame.
       </div>
       <Sfx name="hit" at={s(0.75)} volume={0.6} />
-      <Sfx name="whoosh" at={s(0.05)} volume={0.3} />
     </AbsoluteFill>
   );
 };
@@ -150,7 +149,6 @@ export const Outro: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
-      <Sfx name="whoosh" at={0} volume={0.3} />
       <Sfx name="hit" at={s(2.6)} volume={0.4} />
     </AbsoluteFill>
   );
@@ -195,11 +193,10 @@ export const ChapterScene: React.FC<{c: PlacedChapter}> = ({c}) => {
       </Sequence>
 
       {/* sfx */}
-      <Sfx name="whoosh" at={0} volume={0.3} />
       <Sfx name="hit" at={6} volume={0.5} />
       {c.shots.map((sh, i) =>
         i > 0 && sh.tr !== "fade" ? (
-          <Sfx key={i} name={sh.tr === "flash" ? "hit" : "whoosh"} at={s(sh.from) - theme.trFrames} volume={sh.tr === "flash" ? 0.3 : 0.28} />
+          sh.tr === "flash" ? <Sfx key={i} name="hit" at={s(sh.from) - theme.trFrames} volume={0.3} /> : null
         ) : null,
       )}
     </AbsoluteFill>

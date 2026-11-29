@@ -29,8 +29,6 @@ const sweepNoise = (sec, f0, f1, env) => {
 };
 
 // lengths must match LEN in src/sfx.tsx
-wav("whoosh", sweepNoise(0.8, 300, 5000, (k) => Math.sin(Math.PI * k) ** 1.5 * 0.8));
-wav("riser", sweepNoise(3.0, 200, 7000, (k) => k ** 2 * 0.7 * Math.min(1, (1 - k) * 12 + 0.2)));
 wav("hit", make(1.4, (t) => {
   const f = 38 + 90 * Math.exp(-t * 14);
   return (Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 3.2) + rnd() * Math.exp(-t * 40) * 0.5) * 0.95;
