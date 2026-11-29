@@ -28,7 +28,7 @@ jobs:
         run: npm run typecheck
 
       - name: Render 1080p 60fps video
-        run: npm run render
+        run: npm run render -- --concurrency=4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
@@ -36,3 +36,4 @@ jobs:
           name: The-Disappearance-of-Jason-Landry
           path: out/The-Disappearance-of-Jason-Landry.mp4
           if-no-files-found: error
+          retention-days: 14
