@@ -6,6 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "compositions": "remotion compositions src/index.ts",
+    "preview": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Episode out/The-Disappearance-of-Jason-Landry.mp4",
     "test": "npm run typecheck"
   },

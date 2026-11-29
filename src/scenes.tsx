@@ -47,18 +47,46 @@ export const Intro: React.FC = () => {
   const tag = spring({frame: frame - s(2.0), fps, config: theme.spring.soft});
   const file = spring({frame: frame - s(2.6), fps, config: theme.spring.soft});
   const out = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {...clamp, easing: theme.ease.in});
+  const headlines = [
+    {text: "TEXAS STUDENT STILL MISSING", x: "7%", y: "18%", r: -7, delay: 8},
+    {text: "CAR FOUND — DRIVER GONE", x: "67%", y: "24%", r: 6, delay: 18},
+    {text: "SEARCH CONTINUES IN CALDWELL COUNTY", x: "10%", y: "70%", r: 5, delay: 28},
+  ];
   return (
     <AbsoluteFill>
       <BgMesh />
       <BgImage id={IMG["24"]} dark={0.4} />
       <Grade />
-      <AbsoluteFill style={{justifyContent: "center", alignItems: "center", gap: 28, opacity: out}}>
-        <Logo progress={ring} frame={frame} />
-        <Letters text="UNSEALED ARCHIVE" size={150} delay={s(0.7)} spacing={8} />
-        <div style={{fontFamily: mono, fontSize: 30, letterSpacing: 10, color: theme.color.amber, opacity: tag, transform: `translateY(${(1 - tag) * 16}px)`}}>EVIDENCE FIRST. RUMORS LAST.</div>
+      <AbsoluteFill style={{opacity: out, overflow: "hidden"}}>
+        {headlines.map((headline) => {
+          const a = spring({frame: frame - headline.delay, fps, config: theme.spring.soft});
+          return (
+            <div key={headline.text} style={{
+              position: "absolute", left: headline.x, top: headline.y, width: 520,
+              padding: "18px 24px", background: "rgba(239, 228, 198, 0.94)",
+              color: "#171512", fontFamily: display, fontSize: 28, letterSpacing: 2,
+              lineHeight: 1.1, border: "2px solid #171512", boxShadow: "8px 10px 0 rgba(0,0,0,0.28)",
+              opacity: a, transform: `rotate(${headline.r}deg) translateY(${(1 - a) * 80}px) scale(${0.9 + a * 0.1})`,
+            }}>
+              <div style={{fontFamily: mono, fontSize: 15, letterSpacing: 3, marginBottom: 10, borderBottom: "1px solid #171512", paddingBottom: 8}}>THE DAILY RECORD · 2020</div>
+              {headline.text}
+            </div>
+          );
+        })}
       </AbsoluteFill>
-      <div style={{position: "absolute", bottom: 90, width: "100%", textAlign: "center", fontFamily: mono, fontSize: 26, letterSpacing: 6, color: theme.color.dim, opacity: file * out}}>CASE FILE 001 · JASON LANDRY</div>
-      <Sfx name="riser" at={0} volume={0.35} />
+      <AbsoluteFill style={{justifyContent: "center", alignItems: "center", opacity: out}}>
+        <div style={{
+          position: "absolute", width: 760, height: 610, border: "1px solid rgba(239, 228, 198, 0.3)",
+          background: "linear-gradient(145deg, rgba(10,12,15,0.82), rgba(10,12,15,0.42))",
+          boxShadow: "0 24px 100px rgba(0,0,0,0.5)", transform: `scale(${0.94 + tag * 0.06})`, opacity: tag,
+        }} />
+        <div style={{position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 22}}>
+          <Logo progress={ring} frame={frame} size={190} />
+          <Letters text="UNSEALED ARCHIVE" size={112} delay={s(0.7)} spacing={6} />
+          <div style={{fontFamily: mono, fontSize: 24, letterSpacing: 8, color: theme.color.amber, opacity: tag, transform: `translateY(${(1 - tag) * 16}px)`}}>EVIDENCE FIRST · RUMORS LAST</div>
+        </div>
+      </AbsoluteFill>
+      <div style={{position: "absolute", bottom: 78, width: "100%", textAlign: "center", fontFamily: mono, fontSize: 23, letterSpacing: 6, color: theme.color.dim, opacity: file * out}}>CASE FILE 001 · JASON LANDRY</div>
       <Sfx name="hit" at={s(0.75)} volume={0.6} />
       <Sfx name="whoosh" at={s(0.05)} volume={0.3} />
     </AbsoluteFill>
